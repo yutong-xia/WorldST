@@ -1,0 +1,255 @@
+# WorldST-P186: line outages on the Grid2Op environment l2rpn_wcci_2022 (186 lines), LightSim2Grid backend.
+subset: WorldST-P186
+domain: power
+
+source:
+  environment: l2rpn_wcci_2022
+  simulator_seed: 1
+  expected_n_sub: 118
+  expected_n_line: 186
+  expected_n_gen: 62
+  expected_n_load: 91
+  backend: lightsim2grid
+  backend_version: "1.2.0"
+  lines_file: ../power/p186_lines.json
+
+grid2op_parameters:                           # only the status changes allowed per step are raised (8 lines at once)
+  MAX_LINE_STATUS_CHANGED: 8
+
+time:
+  frame_seconds: 300                          # native Grid2Op step; frame f = observation after f steps
+  steps_per_decision: 4                       # 20-minute decisions (line cooldown 3 steps + 1)
+  decisions_per_branch: 16                    # 5 h 20 min = 64 frames
+  history_frames: 288                         # 24 h up to the branch point
+  horizons_decisions: [1, 2, 4, 8, 16]
+  root_day_index: 1
+  root_candidates: {start_hour: 7, end_hour: 20, step_minutes: 30}
+  baseline_steps: 604
+
+locations:
+  file: ../locations/p186.json
+  pools: {train: [train], val: [train, val], test: [train, test]}
+
+roots:
+  per_day: 4
+  kinds: [low, mid, high, stress]
+
+design:
+  rule_name: lowest_rho_perturbed
+  rule_epsilon: 0.3
+  singletons_cap: 4
+  singletons_max_m: 4
+  root_rotation:                              # slot = (day order + branch point index) mod 2
+    always: [rank_0, rank_1, rank_2, rank_3, rank_4, rank_5, sched_0, sched_1, sched_2, sched_3, sched_4, sched_5]
+    slots:
+      - {name: duration_extent, candidates: [dur_d1, dur_d2, dur_d4, dur_d6, ext_m2_d2, ext_m4_d2]}
+      - {name: grid_interaction, candidates: [grid_0, grid_1, grid_2, ix_adj_sync, ix_adj_stag, ix_far_sync]}
+
+record:
+  seed_purpose: 6159
+  low_demand_hours: [0, 1, 2, 3, 4, 5, 6, 22]
+
+generation:
+  pool_stall_seconds: 900
+
+days:
+  - {seed: 31001, chronic: chronics/2050-09-19_23, role: train}
+  - {seed: 31002, chronic: chronics/2050-10-10_24, role: train}
+  - {seed: 31003, chronic: chronics/2050-12-12_30, role: train}
+  - {seed: 31004, chronic: chronics/2050-05-23_15, role: train}
+  - {seed: 31005, chronic: chronics/2050-06-13_28, role: train}
+  - {seed: 31006, chronic: chronics/2050-07-25_23, role: train}
+  - {seed: 31007, chronic: chronics/2050-10-10_8, role: train}
+  - {seed: 31008, chronic: chronics/2050-05-30_8, role: train}
+  - {seed: 31009, chronic: chronics/2050-11-07_2, role: train}
+  - {seed: 31010, chronic: chronics/2050-08-29_29, role: train}
+  - {seed: 31011, chronic: chronics/2050-08-22_13, role: train}
+  - {seed: 31012, chronic: chronics/2050-06-20_6, role: train}
+  - {seed: 31013, chronic: chronics/2050-10-03_16, role: train}
+  - {seed: 31014, chronic: chronics/2050-09-12_15, role: train}
+  - {seed: 31015, chronic: chronics/2050-10-10_2, role: train}
+  - {seed: 31016, chronic: chronics/2050-10-10_28, role: train}
+  - {seed: 31017, chronic: chronics/2050-07-25_15, role: train}
+  - {seed: 31018, chronic: chronics/2050-08-08_29, role: train}
+  - {seed: 31019, chronic: chronics/2050-04-04_5, role: train}
+  - {seed: 31020, chronic: chronics/2050-10-17_29, role: train}
+  - {seed: 31021, chronic: chronics/2050-11-07_26, role: train}
+  - {seed: 31022, chronic: chronics/2050-05-30_24, role: train}
+  - {seed: 31023, chronic: chronics/2050-10-03_18, role: train}
+  - {seed: 31024, chronic: chronics/2050-04-18_2, role: train}
+  - {seed: 31025, chronic: chronics/2050-05-16_4, role: train}
+  - {seed: 31026, chronic: chronics/2050-05-16_31, role: train}
+  - {seed: 31027, chronic: chronics/2050-09-05_3, role: train}
+  - {seed: 31028, chronic: chronics/2050-09-26_23, role: train}
+  - {seed: 31029, chronic: chronics/2050-08-29_16, role: train}
+  - {seed: 31030, chronic: chronics/2050-08-15_25, role: train}
+  - {seed: 31031, chronic: chronics/2050-07-18_19, role: train}
+  - {seed: 31032, chronic: chronics/2050-10-31_5, role: train}
+  - {seed: 31033, chronic: chronics/2050-10-17_8, role: train}
+  - {seed: 31034, chronic: chronics/2050-12-19_14, role: train}
+  - {seed: 31035, chronic: chronics/2050-10-10_12, role: train}
+  - {seed: 31036, chronic: chronics/2050-08-15_29, role: train}
+  - {seed: 31037, chronic: chronics/2050-09-12_0, role: train}
+  - {seed: 31038, chronic: chronics/2050-05-09_17, role: train}
+  - {seed: 31039, chronic: chronics/2050-09-19_9, role: train}
+  - {seed: 31040, chronic: chronics/2050-06-06_18, role: train}
+  - {seed: 31041, chronic: chronics/2050-07-25_8, role: train}
+  - {seed: 31042, chronic: chronics/2050-06-27_5, role: train}
+  - {seed: 31043, chronic: chronics/2050-07-04_19, role: train}
+  - {seed: 31044, chronic: chronics/2050-10-24_6, role: train}
+  - {seed: 31045, chronic: chronics/2050-07-25_31, role: train}
+  - {seed: 31046, chronic: chronics/2050-10-10_4, role: train}
+  - {seed: 31047, chronic: chronics/2050-05-09_16, role: train}
+  - {seed: 31048, chronic: chronics/2050-08-15_27, role: train}
+  - {seed: 31049, chronic: chronics/2050-04-11_31, role: train}
+  - {seed: 31050, chronic: chronics/2050-10-03_23, role: train}
+  - {seed: 31051, chronic: chronics/2050-06-20_5, role: train}
+  - {seed: 31052, chronic: chronics/2050-06-06_1, role: train}
+  - {seed: 31053, chronic: chronics/2050-10-24_25, role: train}
+  - {seed: 31054, chronic: chronics/2050-09-12_20, role: train}
+  - {seed: 31055, chronic: chronics/2050-06-27_30, role: train}
+  - {seed: 31056, chronic: chronics/2050-09-12_8, role: train}
+  - {seed: 31057, chronic: chronics/2050-09-26_31, role: train}
+  - {seed: 31058, chronic: chronics/2050-10-24_3, role: train}
+  - {seed: 31059, chronic: chronics/2050-06-27_20, role: train}
+  - {seed: 31060, chronic: chronics/2050-07-25_25, role: train}
+  - {seed: 31061, chronic: chronics/2050-07-11_20, role: train}
+  - {seed: 31062, chronic: chronics/2050-09-05_8, role: train}
+  - {seed: 31063, chronic: chronics/2050-07-04_30, role: train}
+  - {seed: 31064, chronic: chronics/2050-10-17_20, role: train}
+  - {seed: 31065, chronic: chronics/2050-10-03_21, role: train}
+  - {seed: 31066, chronic: chronics/2050-09-12_1, role: train}
+  - {seed: 31067, chronic: chronics/2050-08-08_13, role: train}
+  - {seed: 31068, chronic: chronics/2050-10-10_18, role: train}
+  - {seed: 31069, chronic: chronics/2050-10-24_11, role: train}
+  - {seed: 31070, chronic: chronics/2050-07-04_24, role: train}
+  - {seed: 31071, chronic: chronics/2050-06-27_4, role: train}
+  - {seed: 31072, chronic: chronics/2050-12-12_24, role: train}
+  - {seed: 31073, chronic: chronics/2050-07-04_10, role: train}
+  - {seed: 31074, chronic: chronics/2050-07-04_1, role: train}
+  - {seed: 31075, chronic: chronics/2050-07-18_13, role: train}
+  - {seed: 31076, chronic: chronics/2050-06-27_19, role: train}
+  - {seed: 31077, chronic: chronics/2050-09-12_19, role: train}
+  - {seed: 31078, chronic: chronics/2050-11-07_17, role: train}
+  - {seed: 31079, chronic: chronics/2050-10-17_5, role: train}
+  - {seed: 31080, chronic: chronics/2050-06-06_5, role: train}
+  - {seed: 31081, chronic: chronics/2050-07-18_23, role: train}
+  - {seed: 31082, chronic: chronics/2050-07-18_21, role: train}
+  - {seed: 31083, chronic: chronics/2050-11-14_6, role: train}
+  - {seed: 31084, chronic: chronics/2050-07-11_25, role: train}
+  - {seed: 31085, chronic: chronics/2050-07-04_28, role: train}
+  - {seed: 31086, chronic: chronics/2050-10-17_1, role: train}
+  - {seed: 31087, chronic: chronics/2050-03-28_26, role: train}
+  - {seed: 31088, chronic: chronics/2050-09-19_1, role: train}
+  - {seed: 31089, chronic: chronics/2050-10-10_26, role: train}
+  - {seed: 31090, chronic: chronics/2050-11-14_20, role: train}
+  - {seed: 31091, chronic: chronics/2050-10-31_6, role: train}
+  - {seed: 31092, chronic: chronics/2050-10-17_15, role: train}
+  - {seed: 31093, chronic: chronics/2050-07-25_14, role: train}
+  - {seed: 31094, chronic: chronics/2050-05-16_23, role: train}
+  - {seed: 31095, chronic: chronics/2050-08-22_6, role: train}
+  - {seed: 31096, chronic: chronics/2050-06-20_13, role: train}
+  - {seed: 31097, chronic: chronics/2050-10-03_29, role: train}
+  - {seed: 31098, chronic: chronics/2050-05-30_29, role: train}
+  - {seed: 31099, chronic: chronics/2050-07-11_2, role: train}
+  - {seed: 31100, chronic: chronics/2050-06-13_1, role: train}
+  - {seed: 31101, chronic: chronics/2050-06-20_30, role: train}
+  - {seed: 31102, chronic: chronics/2050-06-13_21, role: train}
+  - {seed: 31103, chronic: chronics/2050-09-05_18, role: train}
+  - {seed: 31104, chronic: chronics/2050-08-29_15, role: train}
+  - {seed: 31105, chronic: chronics/2050-06-06_6, role: train}
+  - {seed: 31106, chronic: chronics/2050-09-19_6, role: train}
+  - {seed: 31107, chronic: chronics/2050-06-20_23, role: train}
+  - {seed: 31108, chronic: chronics/2050-05-16_19, role: train}
+  - {seed: 31109, chronic: chronics/2050-11-28_28, role: train}
+  - {seed: 31110, chronic: chronics/2050-06-20_11, role: train}
+  - {seed: 31111, chronic: chronics/2050-06-06_8, role: train}
+  - {seed: 31112, chronic: chronics/2050-03-28_16, role: train}
+  - {seed: 31113, chronic: chronics/2050-08-29_11, role: train}
+  - {seed: 31114, chronic: chronics/2050-10-31_8, role: train}
+  - {seed: 31115, chronic: chronics/2050-10-17_31, role: train}
+  - {seed: 31116, chronic: chronics/2050-08-29_31, role: train}
+  - {seed: 31117, chronic: chronics/2050-09-26_9, role: train}
+  - {seed: 31118, chronic: chronics/2050-08-29_14, role: train}
+  - {seed: 31119, chronic: chronics/2050-04-11_8, role: train}
+  - {seed: 31120, chronic: chronics/2050-10-24_21, role: train}
+  - {seed: 31121, chronic: chronics/2050-04-25_16, role: train}
+  - {seed: 31122, chronic: chronics/2050-08-22_11, role: train}
+  - {seed: 31123, chronic: chronics/2050-10-03_3, role: train}
+  - {seed: 31124, chronic: chronics/2050-08-22_15, role: train}
+  - {seed: 31125, chronic: chronics/2050-09-26_3, role: train}
+  - {seed: 31126, chronic: chronics/2050-08-01_27, role: val}
+  - {seed: 31127, chronic: chronics/2050-06-27_7, role: val}
+  - {seed: 31128, chronic: chronics/2050-09-05_6, role: val}
+  - {seed: 31129, chronic: chronics/2050-10-24_22, role: val}
+  - {seed: 31130, chronic: chronics/2050-04-04_0, role: val}
+  - {seed: 31131, chronic: chronics/2050-06-06_31, role: val}
+  - {seed: 31132, chronic: chronics/2050-08-08_9, role: val}
+  - {seed: 31133, chronic: chronics/2050-07-04_20, role: val}
+  - {seed: 31134, chronic: chronics/2050-07-25_7, role: val}
+  - {seed: 31135, chronic: chronics/2050-10-17_24, role: val}
+  - {seed: 31136, chronic: chronics/2050-08-29_21, role: val}
+  - {seed: 31137, chronic: chronics/2050-09-26_18, role: val}
+  - {seed: 31138, chronic: chronics/2050-07-18_20, role: val}
+  - {seed: 31139, chronic: chronics/2050-07-25_30, role: val}
+  - {seed: 31140, chronic: chronics/2050-05-02_5, role: val}
+  - {seed: 31141, chronic: chronics/2050-05-23_29, role: val}
+  - {seed: 31142, chronic: chronics/2050-08-01_23, role: val}
+  - {seed: 31143, chronic: chronics/2050-09-19_11, role: val}
+  - {seed: 31144, chronic: chronics/2050-05-16_8, role: val}
+  - {seed: 31145, chronic: chronics/2050-06-20_27, role: val}
+  - {seed: 31146, chronic: chronics/2050-09-05_17, role: val}
+  - {seed: 31147, chronic: chronics/2050-08-08_11, role: val}
+  - {seed: 31148, chronic: chronics/2050-05-30_25, role: val}
+  - {seed: 31149, chronic: chronics/2050-10-03_27, role: val}
+  - {seed: 31150, chronic: chronics/2050-09-12_29, role: val}
+  - {seed: 31151, chronic: chronics/2050-08-15_22, role: test}
+  - {seed: 31152, chronic: chronics/2050-08-01_31, role: test}
+  - {seed: 31153, chronic: chronics/2050-05-23_27, role: test}
+  - {seed: 31154, chronic: chronics/2050-03-21_15, role: test}
+  - {seed: 31155, chronic: chronics/2050-05-30_31, role: test}
+  - {seed: 31156, chronic: chronics/2050-05-23_0, role: test}
+  - {seed: 31157, chronic: chronics/2050-08-22_0, role: test}
+  - {seed: 31158, chronic: chronics/2050-06-27_17, role: test}
+  - {seed: 31159, chronic: chronics/2050-05-23_7, role: test}
+  - {seed: 31160, chronic: chronics/2050-06-06_26, role: test}
+  - {seed: 31161, chronic: chronics/2050-08-22_30, role: test}
+  - {seed: 31162, chronic: chronics/2050-11-07_31, role: test}
+  - {seed: 31163, chronic: chronics/2050-10-31_31, role: test}
+  - {seed: 31164, chronic: chronics/2050-11-07_8, role: test}
+  - {seed: 31165, chronic: chronics/2050-05-30_9, role: test}
+  - {seed: 31166, chronic: chronics/2050-09-19_18, role: test}
+  - {seed: 31167, chronic: chronics/2050-05-30_0, role: test}
+  - {seed: 31168, chronic: chronics/2050-07-18_31, role: test}
+  - {seed: 31169, chronic: chronics/2050-09-26_8, role: test}
+  - {seed: 31170, chronic: chronics/2050-06-13_31, role: test}
+  - {seed: 31171, chronic: chronics/2050-09-26_26, role: test}
+  - {seed: 31172, chronic: chronics/2050-06-13_3, role: test}
+  - {seed: 31173, chronic: chronics/2050-08-22_8, role: test}
+  - {seed: 31174, chronic: chronics/2050-10-31_18, role: test}
+  - {seed: 31175, chronic: chronics/2050-10-10_13, role: test}
+  - {seed: 31176, chronic: chronics/2050-06-20_31, role: test}
+  - {seed: 31177, chronic: chronics/2050-08-15_8, role: test}
+  - {seed: 31178, chronic: chronics/2050-08-29_9, role: test}
+  - {seed: 31179, chronic: chronics/2050-12-12_4, role: test}
+  - {seed: 31180, chronic: chronics/2050-09-12_22, role: test}
+  - {seed: 31181, chronic: chronics/2050-07-25_0, role: test}
+  - {seed: 31182, chronic: chronics/2050-08-01_8, role: test}
+  - {seed: 31183, chronic: chronics/2050-04-18_30, role: test}
+  - {seed: 31184, chronic: chronics/2050-06-13_27, role: test}
+  - {seed: 31185, chronic: chronics/2050-07-25_16, role: test}
+  - {seed: 31186, chronic: chronics/2050-10-10_11, role: test}
+  - {seed: 31187, chronic: chronics/2050-08-01_17, role: test}
+  - {seed: 31188, chronic: chronics/2050-05-30_11, role: test}
+  - {seed: 31189, chronic: chronics/2050-10-10_10, role: test}
+  - {seed: 31190, chronic: chronics/2050-10-17_23, role: test}
+  - {seed: 31191, chronic: chronics/2050-08-22_21, role: test}
+  - {seed: 31192, chronic: chronics/2050-05-30_2, role: test}
+  - {seed: 31193, chronic: chronics/2050-10-24_1, role: test}
+  - {seed: 31194, chronic: chronics/2050-10-24_8, role: test}
+  - {seed: 31195, chronic: chronics/2050-09-26_28, role: test}
+  - {seed: 31196, chronic: chronics/2050-06-06_13, role: test}
+  - {seed: 31197, chronic: chronics/2050-06-06_0, role: test}
+  - {seed: 31198, chronic: chronics/2050-07-11_0, role: test}
+  - {seed: 31199, chronic: chronics/2050-07-04_18, role: test}
+  - {seed: 31200, chronic: chronics/2050-04-25_19, role: test}

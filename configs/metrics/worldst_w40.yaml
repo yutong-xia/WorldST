@@ -1,0 +1,16 @@
+# Evaluation settings of WorldST-W40; every threshold was fixed from training days only.
+subset: WorldST-W40
+domain: water
+decision_frames: 2                    # 15-minute frames per 30-minute decision
+n_steps: 16
+effect_tau: 0.5374009013175964      # L/s; ENMAE is defined at step k when sum |dX| at the step's last frame reaches it
+primary_effect_step: 2
+rollout_kinds: [candidate, singleton]
+rollout_groups: [duration, extent, rank, grid, sched, singleton]
+cost: water_excess_shear           # wall shear above each pipe's conditioned level, Pa x frame
+cost_decisions: 16
+degenerate_floor: 0.1
+ranking_tasks: [[location, rank, rank_set_id], [scheduling, sched, sched_set_id]]
+set_size: 6
+pipe_index: null                   # every link is a pipe
+tau_cond_pa: [1.5675471355354915, 1.1317011347795412, 0.2519240634759882, 0.21717837509349217, 0.04238583102568043, 1.4993499182155607, 1.4899777143643975, 0.001767582906721578, 1.4568553150678685, 0.0012934894115897914, 1.4297793458515837, 1.3678186956163396, 1.3401011434945143, 0.9891295420670394, 0.9166510013148194, 0.19689833275921165, 0.13687142163692206, 0.07175876444505228, 0.016281976304505726, 0.0027566596623350335, 0.02305562027135834, 0.03178501808773125, 0.01616511853507431, 0.00021145849201754078, 0.01595876655366458, 1.0952689472201131, 1.111821280100806, 1.0811499091721237, 1.0259036279406308, 0.018522964568602692, 0.02779669051942685, 0.01017783889844521, 0.00032138464614561924, 0.0008999280553756493, 0.0002500722137005597, 0.01992382620943181, 0.0005302151667529831, 0.0008601993507578064, 6.359936724040658e-05, 0.00011578559665531278]   # median over training days of each pipe's daily maximum shear under the baseline

@@ -1,0 +1,248 @@
+# WorldST-P59: line outages on the Grid2Op environment l2rpn_neurips_2020_track1_small (59 lines), PandaPower backend.
+subset: WorldST-P59
+domain: power
+
+source:
+  environment: l2rpn_neurips_2020_track1_small
+  simulator_seed: 1                           # fixes the maintenance draw of each chronic
+  expected_n_sub: 36
+  expected_n_line: 59
+  expected_n_gen: 22
+  expected_n_load: 37
+  lines_file: ../power/p59_lines.json         # thermal limit (A), nominal voltage (kV) and reactance per line
+
+grid2op_parameters:                           # only the status changes allowed per step are raised (8 lines at once)
+  MAX_LINE_STATUS_CHANGED: 8
+
+time:
+  frame_seconds: 300                          # native Grid2Op step; frame f = observation after f steps
+  steps_per_decision: 4                       # 20-minute decisions (line cooldown 3 steps + 1)
+  decisions_per_branch: 16                    # 5 h 20 min = 64 frames
+  history_frames: 288                         # 24 h up to the branch point
+  horizons_decisions: [1, 2, 4, 8, 16]
+  root_day_index: 1
+  root_candidates: {start_hour: 7, end_hour: 20, step_minutes: 30}
+  baseline_steps: 604                         # the day baseline: frames 0..604 from the chronic start
+
+locations:
+  file: ../locations/p59.json
+  pools: {train: [train], val: [train, val], test: [train, test]}
+
+roots:
+  per_day: 4
+  kinds: [low, mid, high, stress]             # terciles of total load and the highest maximum line loading
+
+design:
+  rule_name: lowest_rho_perturbed
+  rule_epsilon: 0.3
+  singletons_cap: 8
+  singletons_max_m: 4
+
+record:                                      # Record maintenance policies (worldst.record)
+  seed_purpose: 6159
+  low_demand_hours: [0, 1, 2, 3, 4, 5, 6, 22]    # the eight hours of lowest mean load on training days
+
+generation:
+  pool_stall_seconds: 900
+
+days:                                         # chronics whose no-action baseline survives the day
+  - {seed: 30001, chronic: chronics/Scenario_november_003, role: train}
+  - {seed: 30002, chronic: chronics/Scenario_march_038, role: train}
+  - {seed: 30003, chronic: chronics/Scenario_march_026, role: train}
+  - {seed: 30004, chronic: chronics/Scenario_january_002, role: train}
+  - {seed: 30005, chronic: chronics/Scenario_november_017, role: train}
+  - {seed: 30006, chronic: chronics/Scenario_january_027, role: train}
+  - {seed: 30007, chronic: chronics/Scenario_november_043, role: train}
+  - {seed: 30008, chronic: chronics/Scenario_november_024, role: train}
+  - {seed: 30009, chronic: chronics/Scenario_september_045, role: train}
+  - {seed: 30010, chronic: chronics/Scenario_june_037, role: train}
+  - {seed: 30011, chronic: chronics/Scenario_july_045, role: train}
+  - {seed: 30012, chronic: chronics/Scenario_march_044, role: train}
+  - {seed: 30013, chronic: chronics/Scenario_november_031, role: train}
+  - {seed: 30014, chronic: chronics/Scenario_february_043, role: train}
+  - {seed: 30015, chronic: chronics/Scenario_march_000, role: train}
+  - {seed: 30016, chronic: chronics/Scenario_january_004, role: train}
+  - {seed: 30017, chronic: chronics/Scenario_march_033, role: train}
+  - {seed: 30018, chronic: chronics/Scenario_march_032, role: train}
+  - {seed: 30019, chronic: chronics/Scenario_june_042, role: train}
+  - {seed: 30020, chronic: chronics/Scenario_july_034, role: train}
+  - {seed: 30021, chronic: chronics/Scenario_january_003, role: train}
+  - {seed: 30022, chronic: chronics/Scenario_march_037, role: train}
+  - {seed: 30023, chronic: chronics/Scenario_july_031, role: train}
+  - {seed: 30024, chronic: chronics/Scenario_january_012, role: train}
+  - {seed: 30025, chronic: chronics/Scenario_july_028, role: train}
+  - {seed: 30026, chronic: chronics/Scenario_november_044, role: train}
+  - {seed: 30027, chronic: chronics/Scenario_may_020, role: train}
+  - {seed: 30028, chronic: chronics/Scenario_july_021, role: train}
+  - {seed: 30029, chronic: chronics/Scenario_july_032, role: train}
+  - {seed: 30030, chronic: chronics/Scenario_february_044, role: train}
+  - {seed: 30031, chronic: chronics/Scenario_january_017, role: train}
+  - {seed: 30032, chronic: chronics/Scenario_february_018, role: train}
+  - {seed: 30033, chronic: chronics/Scenario_march_046, role: train}
+  - {seed: 30034, chronic: chronics/Scenario_january_035, role: train}
+  - {seed: 30035, chronic: chronics/Scenario_june_044, role: train}
+  - {seed: 30036, chronic: chronics/Scenario_may_008, role: train}
+  - {seed: 30037, chronic: chronics/Scenario_july_022, role: train}
+  - {seed: 30038, chronic: chronics/Scenario_november_005, role: train}
+  - {seed: 30039, chronic: chronics/Scenario_march_024, role: train}
+  - {seed: 30040, chronic: chronics/Scenario_june_002, role: train}
+  - {seed: 30041, chronic: chronics/Scenario_june_011, role: train}
+  - {seed: 30042, chronic: chronics/Scenario_march_008, role: train}
+  - {seed: 30043, chronic: chronics/Scenario_june_005, role: train}
+  - {seed: 30044, chronic: chronics/Scenario_march_011, role: train}
+  - {seed: 30045, chronic: chronics/Scenario_january_013, role: train}
+  - {seed: 30046, chronic: chronics/Scenario_may_003, role: train}
+  - {seed: 30047, chronic: chronics/Scenario_july_019, role: train}
+  - {seed: 30048, chronic: chronics/Scenario_july_043, role: train}
+  - {seed: 30049, chronic: chronics/Scenario_february_003, role: train}
+  - {seed: 30050, chronic: chronics/Scenario_february_009, role: train}
+  - {seed: 30051, chronic: chronics/Scenario_june_021, role: train}
+  - {seed: 30052, chronic: chronics/Scenario_january_043, role: train}
+  - {seed: 30053, chronic: chronics/Scenario_november_032, role: train}
+  - {seed: 30054, chronic: chronics/Scenario_january_039, role: train}
+  - {seed: 30055, chronic: chronics/Scenario_february_027, role: train}
+  - {seed: 30056, chronic: chronics/Scenario_march_034, role: train}
+  - {seed: 30057, chronic: chronics/Scenario_march_014, role: train}
+  - {seed: 30058, chronic: chronics/Scenario_june_016, role: train}
+  - {seed: 30059, chronic: chronics/Scenario_june_045, role: train}
+  - {seed: 30060, chronic: chronics/Scenario_march_016, role: train}
+  - {seed: 30061, chronic: chronics/Scenario_june_024, role: train}
+  - {seed: 30062, chronic: chronics/Scenario_january_008, role: train}
+  - {seed: 30063, chronic: chronics/Scenario_may_009, role: train}
+  - {seed: 30064, chronic: chronics/Scenario_january_044, role: train}
+  - {seed: 30065, chronic: chronics/Scenario_march_031, role: train}
+  - {seed: 30066, chronic: chronics/Scenario_october_043, role: train}
+  - {seed: 30067, chronic: chronics/Scenario_march_004, role: train}
+  - {seed: 30068, chronic: chronics/Scenario_january_020, role: train}
+  - {seed: 30069, chronic: chronics/Scenario_january_046, role: train}
+  - {seed: 30070, chronic: chronics/Scenario_may_019, role: train}
+  - {seed: 30071, chronic: chronics/Scenario_june_019, role: train}
+  - {seed: 30072, chronic: chronics/Scenario_july_013, role: train}
+  - {seed: 30073, chronic: chronics/Scenario_july_044, role: train}
+  - {seed: 30074, chronic: chronics/Scenario_february_008, role: train}
+  - {seed: 30075, chronic: chronics/Scenario_july_035, role: train}
+  - {seed: 30076, chronic: chronics/Scenario_march_041, role: train}
+  - {seed: 30077, chronic: chronics/Scenario_march_006, role: train}
+  - {seed: 30078, chronic: chronics/Scenario_january_038, role: train}
+  - {seed: 30079, chronic: chronics/Scenario_january_015, role: train}
+  - {seed: 30080, chronic: chronics/Scenario_march_003, role: train}
+  - {seed: 30081, chronic: chronics/Scenario_june_012, role: train}
+  - {seed: 30082, chronic: chronics/Scenario_march_035, role: train}
+  - {seed: 30083, chronic: chronics/Scenario_january_028, role: train}
+  - {seed: 30084, chronic: chronics/Scenario_february_042, role: train}
+  - {seed: 30085, chronic: chronics/Scenario_november_028, role: train}
+  - {seed: 30086, chronic: chronics/Scenario_november_020, role: train}
+  - {seed: 30087, chronic: chronics/Scenario_november_008, role: train}
+  - {seed: 30088, chronic: chronics/Scenario_june_041, role: train}
+  - {seed: 30089, chronic: chronics/Scenario_march_010, role: train}
+  - {seed: 30090, chronic: chronics/Scenario_february_036, role: train}
+  - {seed: 30091, chronic: chronics/Scenario_january_005, role: train}
+  - {seed: 30092, chronic: chronics/Scenario_november_026, role: train}
+  - {seed: 30093, chronic: chronics/Scenario_july_004, role: train}
+  - {seed: 30094, chronic: chronics/Scenario_january_031, role: train}
+  - {seed: 30095, chronic: chronics/Scenario_may_013, role: train}
+  - {seed: 30096, chronic: chronics/Scenario_march_020, role: train}
+  - {seed: 30097, chronic: chronics/Scenario_march_009, role: train}
+  - {seed: 30098, chronic: chronics/Scenario_january_030, role: train}
+  - {seed: 30099, chronic: chronics/Scenario_september_046, role: train}
+  - {seed: 30100, chronic: chronics/Scenario_february_012, role: train}
+  - {seed: 30101, chronic: chronics/Scenario_june_004, role: train}
+  - {seed: 30102, chronic: chronics/Scenario_january_042, role: train}
+  - {seed: 30103, chronic: chronics/Scenario_january_006, role: train}
+  - {seed: 30104, chronic: chronics/Scenario_june_022, role: train}
+  - {seed: 30105, chronic: chronics/Scenario_february_031, role: train}
+  - {seed: 30106, chronic: chronics/Scenario_february_019, role: train}
+  - {seed: 30107, chronic: chronics/Scenario_june_027, role: train}
+  - {seed: 30108, chronic: chronics/Scenario_october_045, role: train}
+  - {seed: 30109, chronic: chronics/Scenario_may_006, role: train}
+  - {seed: 30110, chronic: chronics/Scenario_march_022, role: train}
+  - {seed: 30111, chronic: chronics/Scenario_june_030, role: train}
+  - {seed: 30112, chronic: chronics/Scenario_september_040, role: train}
+  - {seed: 30113, chronic: chronics/Scenario_july_047, role: train}
+  - {seed: 30114, chronic: chronics/Scenario_may_028, role: train}
+  - {seed: 30115, chronic: chronics/Scenario_february_022, role: train}
+  - {seed: 30116, chronic: chronics/Scenario_november_010, role: train}
+  - {seed: 30117, chronic: chronics/Scenario_september_003, role: train}
+  - {seed: 30118, chronic: chronics/Scenario_november_037, role: train}
+  - {seed: 30119, chronic: chronics/Scenario_october_013, role: train}
+  - {seed: 30120, chronic: chronics/Scenario_june_026, role: train}
+  - {seed: 30121, chronic: chronics/Scenario_february_035, role: train}
+  - {seed: 30122, chronic: chronics/Scenario_january_033, role: train}
+  - {seed: 30123, chronic: chronics/Scenario_june_007, role: train}
+  - {seed: 30124, chronic: chronics/Scenario_march_015, role: train}
+  - {seed: 30125, chronic: chronics/Scenario_june_000, role: train}
+  - {seed: 30126, chronic: chronics/Scenario_november_000, role: val}
+  - {seed: 30127, chronic: chronics/Scenario_february_001, role: val}
+  - {seed: 30128, chronic: chronics/Scenario_november_025, role: val}
+  - {seed: 30129, chronic: chronics/Scenario_january_022, role: val}
+  - {seed: 30130, chronic: chronics/Scenario_november_033, role: val}
+  - {seed: 30131, chronic: chronics/Scenario_january_034, role: val}
+  - {seed: 30132, chronic: chronics/Scenario_january_041, role: val}
+  - {seed: 30133, chronic: chronics/Scenario_march_017, role: val}
+  - {seed: 30134, chronic: chronics/Scenario_october_047, role: val}
+  - {seed: 30135, chronic: chronics/Scenario_july_017, role: val}
+  - {seed: 30136, chronic: chronics/Scenario_march_025, role: val}
+  - {seed: 30137, chronic: chronics/Scenario_january_025, role: val}
+  - {seed: 30138, chronic: chronics/Scenario_november_013, role: val}
+  - {seed: 30139, chronic: chronics/Scenario_july_023, role: val}
+  - {seed: 30140, chronic: chronics/Scenario_march_042, role: val}
+  - {seed: 30141, chronic: chronics/Scenario_march_023, role: val}
+  - {seed: 30142, chronic: chronics/Scenario_may_011, role: val}
+  - {seed: 30143, chronic: chronics/Scenario_february_010, role: val}
+  - {seed: 30144, chronic: chronics/Scenario_february_026, role: val}
+  - {seed: 30145, chronic: chronics/Scenario_september_044, role: val}
+  - {seed: 30146, chronic: chronics/Scenario_november_006, role: val}
+  - {seed: 30147, chronic: chronics/Scenario_october_003, role: val}
+  - {seed: 30148, chronic: chronics/Scenario_may_045, role: val}
+  - {seed: 30149, chronic: chronics/Scenario_november_011, role: val}
+  - {seed: 30150, chronic: chronics/Scenario_september_033, role: val}
+  - {seed: 30151, chronic: chronics/Scenario_january_024, role: test}
+  - {seed: 30152, chronic: chronics/Scenario_september_017, role: test}
+  - {seed: 30153, chronic: chronics/Scenario_march_007, role: test}
+  - {seed: 30154, chronic: chronics/Scenario_january_011, role: test}
+  - {seed: 30155, chronic: chronics/Scenario_january_019, role: test}
+  - {seed: 30156, chronic: chronics/Scenario_january_016, role: test}
+  - {seed: 30157, chronic: chronics/Scenario_march_013, role: test}
+  - {seed: 30158, chronic: chronics/Scenario_february_016, role: test}
+  - {seed: 30159, chronic: chronics/Scenario_october_007, role: test}
+  - {seed: 30160, chronic: chronics/Scenario_september_024, role: test}
+  - {seed: 30161, chronic: chronics/Scenario_november_009, role: test}
+  - {seed: 30162, chronic: chronics/Scenario_june_036, role: test}
+  - {seed: 30163, chronic: chronics/Scenario_february_041, role: test}
+  - {seed: 30164, chronic: chronics/Scenario_july_020, role: test}
+  - {seed: 30165, chronic: chronics/Scenario_march_027, role: test}
+  - {seed: 30166, chronic: chronics/Scenario_march_040, role: test}
+  - {seed: 30167, chronic: chronics/Scenario_november_012, role: test}
+  - {seed: 30168, chronic: chronics/Scenario_july_025, role: test}
+  - {seed: 30169, chronic: chronics/Scenario_july_002, role: test}
+  - {seed: 30170, chronic: chronics/Scenario_july_037, role: test}
+  - {seed: 30171, chronic: chronics/Scenario_march_045, role: test}
+  - {seed: 30172, chronic: chronics/Scenario_february_029, role: test}
+  - {seed: 30173, chronic: chronics/Scenario_march_043, role: test}
+  - {seed: 30174, chronic: chronics/Scenario_november_042, role: test}
+  - {seed: 30175, chronic: chronics/Scenario_may_034, role: test}
+  - {seed: 30176, chronic: chronics/Scenario_february_045, role: test}
+  - {seed: 30177, chronic: chronics/Scenario_october_041, role: test}
+  - {seed: 30178, chronic: chronics/Scenario_november_022, role: test}
+  - {seed: 30179, chronic: chronics/Scenario_march_018, role: test}
+  - {seed: 30180, chronic: chronics/Scenario_february_028, role: test}
+  - {seed: 30181, chronic: chronics/Scenario_february_047, role: test}
+  - {seed: 30182, chronic: chronics/Scenario_september_004, role: test}
+  - {seed: 30183, chronic: chronics/Scenario_january_026, role: test}
+  - {seed: 30184, chronic: chronics/Scenario_october_012, role: test}
+  - {seed: 30185, chronic: chronics/Scenario_march_021, role: test}
+  - {seed: 30186, chronic: chronics/Scenario_march_036, role: test}
+  - {seed: 30187, chronic: chronics/Scenario_november_023, role: test}
+  - {seed: 30188, chronic: chronics/Scenario_september_007, role: test}
+  - {seed: 30189, chronic: chronics/Scenario_january_032, role: test}
+  - {seed: 30190, chronic: chronics/Scenario_january_007, role: test}
+  - {seed: 30191, chronic: chronics/Scenario_may_005, role: test}
+  - {seed: 30192, chronic: chronics/Scenario_june_034, role: test}
+  - {seed: 30193, chronic: chronics/Scenario_october_025, role: test}
+  - {seed: 30194, chronic: chronics/Scenario_march_029, role: test}
+  - {seed: 30195, chronic: chronics/Scenario_may_014, role: test}
+  - {seed: 30196, chronic: chronics/Scenario_june_039, role: test}
+  - {seed: 30197, chronic: chronics/Scenario_may_029, role: test}
+  - {seed: 30198, chronic: chronics/Scenario_march_005, role: test}
+  - {seed: 30199, chronic: chronics/Scenario_march_012, role: test}
+  - {seed: 30200, chronic: chronics/Scenario_november_001, role: test}

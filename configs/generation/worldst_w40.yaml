@@ -1,0 +1,254 @@
+# WorldST-W40: pipe closures on EPANET Net2 (40 links) through WNTR, pressure-driven demand.
+subset: WorldST-W40
+domain: water
+
+source:
+  network_name: Net2                          # ships with WNTR
+
+hydraulics:
+  demand_model: PDD
+  minimum_pressure_m: 0.0
+  required_pressure_m: 20.0
+  pressure_exponent: 0.5
+  source_valve_head_m: 130.0     # inflow at junction 1 from a reservoir through a flow-control valve
+
+time:
+  frame_seconds: 900                          # report step; frame f = report at (f - 1) x 900 s
+  steps_per_decision: 2                       # 30-minute decisions
+  decisions_per_branch: 16                    # 8 h = 32 frames
+  history_frames: 96                          # 24 h up to the branch point
+  horizons_decisions: [1, 2, 4, 8, 16]
+  root_day_index: 1
+  root_candidates: {start_hour: 7, end_hour: 20, step_minutes: 30}
+  sim_bins: 224                               # 56 h, so a 20:00 branch point on the second day plus 8 h fits
+
+locations:
+  file: ../locations/w40.json
+  pools: {train: [train], val: [train, val], test: [train, test]}
+
+roots:
+  per_day: 4
+  kinds: [low, mid, high, stress]             # terciles of total required demand and the lowest tank level
+
+design:
+  rule_name: lowest_abs_flow_perturbed
+  rule_epsilon: 0.3
+  singletons_cap: 8
+  singletons_max_m: 4
+
+record:                                      # Record maintenance policies (worldst.record)
+  control_steps: {first: 96, last: 190}       # decision instants of the second day (even native steps)
+  start_probability: 0.25
+  durations: [1, 2, 4, 6]
+  max_out: 2
+  pressure_threshold_m: 20.0
+  # the eight hours of lowest mean total required demand over the positive-demand junctions on the second day (rows 96..191,
+  # 900 s apart) of the 125 TRAIN days' no-action baselines; the control day is day 2, where Net2's 55-hour pattern
+  # runs through multipliers 24-47
+  low_demand_hours: [0, 3, 4, 15, 16, 17, 18, 19]
+  seed_purpose: 4040
+
+generation:
+  pool_stall_seconds: 300
+
+days:                                         # day seed = seed of the demand multiplier
+  - {seed: 20001, role: train}
+  - {seed: 20002, role: train}
+  - {seed: 20003, role: train}
+  - {seed: 20004, role: train}
+  - {seed: 20005, role: train}
+  - {seed: 20006, role: train}
+  - {seed: 20007, role: train}
+  - {seed: 20008, role: train}
+  - {seed: 20009, role: train}
+  - {seed: 20010, role: train}
+  - {seed: 20011, role: train}
+  - {seed: 20012, role: train}
+  - {seed: 20013, role: train}
+  - {seed: 20014, role: train}
+  - {seed: 20015, role: train}
+  - {seed: 20016, role: train}
+  - {seed: 20017, role: train}
+  - {seed: 20018, role: train}
+  - {seed: 20019, role: train}
+  - {seed: 20020, role: train}
+  - {seed: 20021, role: train}
+  - {seed: 20022, role: train}
+  - {seed: 20023, role: train}
+  - {seed: 20024, role: train}
+  - {seed: 20025, role: train}
+  - {seed: 20026, role: train}
+  - {seed: 20027, role: train}
+  - {seed: 20028, role: train}
+  - {seed: 20029, role: train}
+  - {seed: 20030, role: train}
+  - {seed: 20031, role: train}
+  - {seed: 20032, role: train}
+  - {seed: 20033, role: train}
+  - {seed: 20034, role: train}
+  - {seed: 20035, role: train}
+  - {seed: 20036, role: train}
+  - {seed: 20037, role: train}
+  - {seed: 20038, role: train}
+  - {seed: 20039, role: train}
+  - {seed: 20040, role: train}
+  - {seed: 20041, role: train}
+  - {seed: 20042, role: train}
+  - {seed: 20043, role: train}
+  - {seed: 20044, role: train}
+  - {seed: 20045, role: train}
+  - {seed: 20046, role: train}
+  - {seed: 20047, role: train}
+  - {seed: 20048, role: train}
+  - {seed: 20049, role: train}
+  - {seed: 20050, role: train}
+  - {seed: 20051, role: train}
+  - {seed: 20052, role: train}
+  - {seed: 20053, role: train}
+  - {seed: 20054, role: train}
+  - {seed: 20055, role: train}
+  - {seed: 20056, role: train}
+  - {seed: 20057, role: train}
+  - {seed: 20058, role: train}
+  - {seed: 20059, role: train}
+  - {seed: 20060, role: train}
+  - {seed: 20061, role: train}
+  - {seed: 20062, role: train}
+  - {seed: 20063, role: train}
+  - {seed: 20064, role: train}
+  - {seed: 20065, role: train}
+  - {seed: 20066, role: train}
+  - {seed: 20067, role: train}
+  - {seed: 20068, role: train}
+  - {seed: 20069, role: train}
+  - {seed: 20070, role: train}
+  - {seed: 20071, role: train}
+  - {seed: 20072, role: train}
+  - {seed: 20073, role: train}
+  - {seed: 20074, role: train}
+  - {seed: 20075, role: train}
+  - {seed: 20076, role: train}
+  - {seed: 20077, role: train}
+  - {seed: 20078, role: train}
+  - {seed: 20079, role: train}
+  - {seed: 20080, role: train}
+  - {seed: 20081, role: train}
+  - {seed: 20082, role: train}
+  - {seed: 20083, role: train}
+  - {seed: 20084, role: train}
+  - {seed: 20085, role: train}
+  - {seed: 20086, role: train}
+  - {seed: 20087, role: train}
+  - {seed: 20088, role: train}
+  - {seed: 20089, role: train}
+  - {seed: 20090, role: train}
+  - {seed: 20091, role: train}
+  - {seed: 20092, role: train}
+  - {seed: 20093, role: train}
+  - {seed: 20094, role: train}
+  - {seed: 20095, role: train}
+  - {seed: 20096, role: train}
+  - {seed: 20097, role: train}
+  - {seed: 20098, role: train}
+  - {seed: 20099, role: train}
+  - {seed: 20100, role: train}
+  - {seed: 20101, role: train}
+  - {seed: 20102, role: train}
+  - {seed: 20103, role: train}
+  - {seed: 20104, role: train}
+  - {seed: 20105, role: train}
+  - {seed: 20106, role: train}
+  - {seed: 20107, role: train}
+  - {seed: 20108, role: train}
+  - {seed: 20109, role: train}
+  - {seed: 20110, role: train}
+  - {seed: 20111, role: train}
+  - {seed: 20112, role: train}
+  - {seed: 20113, role: train}
+  - {seed: 20114, role: train}
+  - {seed: 20115, role: train}
+  - {seed: 20116, role: train}
+  - {seed: 20117, role: train}
+  - {seed: 20118, role: train}
+  - {seed: 20119, role: train}
+  - {seed: 20120, role: train}
+  - {seed: 20121, role: train}
+  - {seed: 20122, role: train}
+  - {seed: 20123, role: train}
+  - {seed: 20124, role: train}
+  - {seed: 20125, role: train}
+  - {seed: 20126, role: val}
+  - {seed: 20127, role: val}
+  - {seed: 20128, role: val}
+  - {seed: 20129, role: val}
+  - {seed: 20130, role: val}
+  - {seed: 20131, role: val}
+  - {seed: 20132, role: val}
+  - {seed: 20133, role: val}
+  - {seed: 20134, role: val}
+  - {seed: 20135, role: val}
+  - {seed: 20136, role: val}
+  - {seed: 20137, role: val}
+  - {seed: 20138, role: val}
+  - {seed: 20139, role: val}
+  - {seed: 20140, role: val}
+  - {seed: 20141, role: val}
+  - {seed: 20142, role: val}
+  - {seed: 20143, role: val}
+  - {seed: 20144, role: val}
+  - {seed: 20145, role: val}
+  - {seed: 20146, role: val}
+  - {seed: 20147, role: val}
+  - {seed: 20148, role: val}
+  - {seed: 20149, role: val}
+  - {seed: 20150, role: val}
+  - {seed: 20151, role: test}
+  - {seed: 20152, role: test}
+  - {seed: 20153, role: test}
+  - {seed: 20154, role: test}
+  - {seed: 20155, role: test}
+  - {seed: 20156, role: test}
+  - {seed: 20157, role: test}
+  - {seed: 20158, role: test}
+  - {seed: 20159, role: test}
+  - {seed: 20160, role: test}
+  - {seed: 20161, role: test}
+  - {seed: 20162, role: test}
+  - {seed: 20163, role: test}
+  - {seed: 20164, role: test}
+  - {seed: 20165, role: test}
+  - {seed: 20166, role: test}
+  - {seed: 20167, role: test}
+  - {seed: 20168, role: test}
+  - {seed: 20169, role: test}
+  - {seed: 20170, role: test}
+  - {seed: 20171, role: test}
+  - {seed: 20172, role: test}
+  - {seed: 20173, role: test}
+  - {seed: 20174, role: test}
+  - {seed: 20175, role: test}
+  - {seed: 20176, role: test}
+  - {seed: 20177, role: test}
+  - {seed: 20178, role: test}
+  - {seed: 20179, role: test}
+  - {seed: 20180, role: test}
+  - {seed: 20181, role: test}
+  - {seed: 20182, role: test}
+  - {seed: 20183, role: test}
+  - {seed: 20184, role: test}
+  - {seed: 20185, role: test}
+  - {seed: 20186, role: test}
+  - {seed: 20187, role: test}
+  - {seed: 20188, role: test}
+  - {seed: 20189, role: test}
+  - {seed: 20190, role: test}
+  - {seed: 20191, role: test}
+  - {seed: 20192, role: test}
+  - {seed: 20193, role: test}
+  - {seed: 20194, role: test}
+  - {seed: 20195, role: test}
+  - {seed: 20196, role: test}
+  - {seed: 20197, role: test}
+  - {seed: 20198, role: test}
+  - {seed: 20199, role: test}
+  - {seed: 20200, role: test}

@@ -1,0 +1,256 @@
+# WorldST-W119: pipe closures on EPANET Net3 (119 links: 117 pipes, 2 pumps) through WNTR, pressure-driven demand.
+subset: WorldST-W119
+domain: water
+
+source:
+  network_name: Net3                          # ships with WNTR, with its pump and bypass controls
+
+hydraulics:
+  demand_model: PDD
+  minimum_pressure_m: 0.0
+  required_pressure_m: 20.0
+  pressure_exponent: 0.5
+
+time:
+  frame_seconds: 900                          # report step; frame f = report at (f - 1) x 900 s
+  steps_per_decision: 2                       # 30-minute decisions
+  decisions_per_branch: 16                    # 8 h = 32 frames
+  history_frames: 96                          # 24 h up to the branch point
+  horizons_decisions: [1, 2, 4, 8, 16]
+  root_day_index: 1
+  root_candidates: {start_hour: 7, end_hour: 20, step_minutes: 30}
+  sim_bins: 224                               # 56 h, so a 20:00 branch point on the second day plus 8 h fits
+
+locations:
+  file: ../locations/w119.json
+  pools: {train: [train], val: [train, val], test: [train, test]}
+
+roots:
+  per_day: 4
+  kinds: [low, mid, high, stress]
+
+design:
+  rule_name: lowest_abs_flow_perturbed
+  rule_epsilon: 0.3
+  singletons_cap: 4
+  singletons_max_m: 4
+  root_rotation:                              # slot = (day order + branch point index) mod 2
+    always: [rank_0, rank_1, rank_2, rank_3, rank_4, rank_5, sched_0, sched_1, sched_2, sched_3, sched_4, sched_5]
+    slots:
+      - {name: duration_extent, candidates: [dur_d1, dur_d2, dur_d4, dur_d6, ext_m2_d2, ext_m4_d2, ext_m8_d2]}
+      - {name: grid_interaction, candidates: [grid_0, grid_1, grid_2, ix_adj_sync, ix_adj_stag, ix_far_sync]}
+
+record:
+  control_steps: {first: 96, last: 190}
+  start_probability: 0.25
+  durations: [1, 2, 4, 6]
+  max_out: 2
+  pressure_threshold_m: 20.0
+  low_demand_hours: [4, 6, 7, 8, 16, 17, 18, 19]
+  respect_observed_status: true               # pipes the controls closed count as out
+  seed_purpose: 4119
+
+generation:
+  pool_stall_seconds: 300
+
+days:
+  - {seed: 21001, role: train}
+  - {seed: 21002, role: train}
+  - {seed: 21003, role: train}
+  - {seed: 21004, role: train}
+  - {seed: 21005, role: train}
+  - {seed: 21006, role: train}
+  - {seed: 21007, role: train}
+  - {seed: 21008, role: train}
+  - {seed: 21009, role: train}
+  - {seed: 21010, role: train}
+  - {seed: 21011, role: train}
+  - {seed: 21012, role: train}
+  - {seed: 21013, role: train}
+  - {seed: 21014, role: train}
+  - {seed: 21015, role: train}
+  - {seed: 21016, role: train}
+  - {seed: 21017, role: train}
+  - {seed: 21018, role: train}
+  - {seed: 21019, role: train}
+  - {seed: 21020, role: train}
+  - {seed: 21021, role: train}
+  - {seed: 21022, role: train}
+  - {seed: 21023, role: train}
+  - {seed: 21024, role: train}
+  - {seed: 21025, role: train}
+  - {seed: 21026, role: train}
+  - {seed: 21027, role: train}
+  - {seed: 21028, role: train}
+  - {seed: 21029, role: train}
+  - {seed: 21030, role: train}
+  - {seed: 21031, role: train}
+  - {seed: 21032, role: train}
+  - {seed: 21033, role: train}
+  - {seed: 21034, role: train}
+  - {seed: 21035, role: train}
+  - {seed: 21036, role: train}
+  - {seed: 21037, role: train}
+  - {seed: 21038, role: train}
+  - {seed: 21039, role: train}
+  - {seed: 21040, role: train}
+  - {seed: 21041, role: train}
+  - {seed: 21042, role: train}
+  - {seed: 21043, role: train}
+  - {seed: 21044, role: train}
+  - {seed: 21045, role: train}
+  - {seed: 21046, role: train}
+  - {seed: 21047, role: train}
+  - {seed: 21048, role: train}
+  - {seed: 21049, role: train}
+  - {seed: 21050, role: train}
+  - {seed: 21051, role: train}
+  - {seed: 21052, role: train}
+  - {seed: 21053, role: train}
+  - {seed: 21054, role: train}
+  - {seed: 21055, role: train}
+  - {seed: 21056, role: train}
+  - {seed: 21057, role: train}
+  - {seed: 21058, role: train}
+  - {seed: 21059, role: train}
+  - {seed: 21060, role: train}
+  - {seed: 21061, role: train}
+  - {seed: 21062, role: train}
+  - {seed: 21063, role: train}
+  - {seed: 21064, role: train}
+  - {seed: 21065, role: train}
+  - {seed: 21066, role: train}
+  - {seed: 21067, role: train}
+  - {seed: 21068, role: train}
+  - {seed: 21069, role: train}
+  - {seed: 21070, role: train}
+  - {seed: 21071, role: train}
+  - {seed: 21072, role: train}
+  - {seed: 21073, role: train}
+  - {seed: 21074, role: train}
+  - {seed: 21075, role: train}
+  - {seed: 21076, role: train}
+  - {seed: 21077, role: train}
+  - {seed: 21078, role: train}
+  - {seed: 21079, role: train}
+  - {seed: 21080, role: train}
+  - {seed: 21081, role: train}
+  - {seed: 21082, role: train}
+  - {seed: 21083, role: train}
+  - {seed: 21084, role: train}
+  - {seed: 21085, role: train}
+  - {seed: 21086, role: train}
+  - {seed: 21087, role: train}
+  - {seed: 21088, role: train}
+  - {seed: 21089, role: train}
+  - {seed: 21090, role: train}
+  - {seed: 21091, role: train}
+  - {seed: 21092, role: train}
+  - {seed: 21093, role: train}
+  - {seed: 21094, role: train}
+  - {seed: 21095, role: train}
+  - {seed: 21096, role: train}
+  - {seed: 21097, role: train}
+  - {seed: 21098, role: train}
+  - {seed: 21099, role: train}
+  - {seed: 21100, role: train}
+  - {seed: 21101, role: train}
+  - {seed: 21102, role: train}
+  - {seed: 21103, role: train}
+  - {seed: 21104, role: train}
+  - {seed: 21105, role: train}
+  - {seed: 21106, role: train}
+  - {seed: 21107, role: train}
+  - {seed: 21108, role: train}
+  - {seed: 21109, role: train}
+  - {seed: 21110, role: train}
+  - {seed: 21111, role: train}
+  - {seed: 21112, role: train}
+  - {seed: 21113, role: train}
+  - {seed: 21114, role: train}
+  - {seed: 21115, role: train}
+  - {seed: 21116, role: train}
+  - {seed: 21117, role: train}
+  - {seed: 21118, role: train}
+  - {seed: 21119, role: train}
+  - {seed: 21120, role: train}
+  - {seed: 21121, role: train}
+  - {seed: 21122, role: train}
+  - {seed: 21123, role: train}
+  - {seed: 21124, role: train}
+  - {seed: 21125, role: train}
+  - {seed: 21126, role: val}
+  - {seed: 21127, role: val}
+  - {seed: 21128, role: val}
+  - {seed: 21129, role: val}
+  - {seed: 21130, role: val}
+  - {seed: 21131, role: val}
+  - {seed: 21132, role: val}
+  - {seed: 21133, role: val}
+  - {seed: 21134, role: val}
+  - {seed: 21135, role: val}
+  - {seed: 21136, role: val}
+  - {seed: 21137, role: val}
+  - {seed: 21138, role: val}
+  - {seed: 21139, role: val}
+  - {seed: 21140, role: val}
+  - {seed: 21141, role: val}
+  - {seed: 21142, role: val}
+  - {seed: 21143, role: val}
+  - {seed: 21144, role: val}
+  - {seed: 21145, role: val}
+  - {seed: 21146, role: val}
+  - {seed: 21147, role: val}
+  - {seed: 21148, role: val}
+  - {seed: 21149, role: val}
+  - {seed: 21150, role: val}
+  - {seed: 21151, role: test}
+  - {seed: 21152, role: test}
+  - {seed: 21153, role: test}
+  - {seed: 21154, role: test}
+  - {seed: 21155, role: test}
+  - {seed: 21156, role: test}
+  - {seed: 21157, role: test}
+  - {seed: 21158, role: test}
+  - {seed: 21159, role: test}
+  - {seed: 21160, role: test}
+  - {seed: 21161, role: test}
+  - {seed: 21162, role: test}
+  - {seed: 21163, role: test}
+  - {seed: 21164, role: test}
+  - {seed: 21165, role: test}
+  - {seed: 21166, role: test}
+  - {seed: 21167, role: test}
+  - {seed: 21168, role: test}
+  - {seed: 21169, role: test}
+  - {seed: 21170, role: test}
+  - {seed: 21171, role: test}
+  - {seed: 21172, role: test}
+  - {seed: 21173, role: test}
+  - {seed: 21174, role: test}
+  - {seed: 21175, role: test}
+  - {seed: 21176, role: test}
+  - {seed: 21177, role: test}
+  - {seed: 21178, role: test}
+  - {seed: 21179, role: test}
+  - {seed: 21180, role: test}
+  - {seed: 21181, role: test}
+  - {seed: 21182, role: test}
+  - {seed: 21183, role: test}
+  - {seed: 21184, role: test}
+  - {seed: 21185, role: test}
+  - {seed: 21186, role: test}
+  - {seed: 21187, role: test}
+  - {seed: 21188, role: test}
+  - {seed: 21189, role: test}
+  - {seed: 21190, role: test}
+  - {seed: 21191, role: test}
+  - {seed: 21192, role: test}
+  - {seed: 21193, role: test}
+  - {seed: 21194, role: test}
+  - {seed: 21195, role: test}
+  - {seed: 21196, role: test}
+  - {seed: 21197, role: test}
+  - {seed: 21198, role: test}
+  - {seed: 21199, role: test}
+  - {seed: 21200, role: test}

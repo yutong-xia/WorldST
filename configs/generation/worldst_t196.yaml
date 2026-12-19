@@ -1,0 +1,279 @@
+# WorldST-T196: phase holds on the CoLight New York 28x7 road layout (196 intersections), CityFlow.
+subset: WorldST-T196
+domain: traffic
+
+scenario:
+  colight_dir: NewYork/28_7
+  roadnet_file: roadnet_28_7.json
+  flow_file: anon_28_7_newyork_real_double.json
+  node_count: 196
+  interval_seconds: 1.0
+  cityflow_seed: 0
+  rl_traffic_light: true
+
+demand:
+  scale: 0.10
+  total_seconds: 172800
+  day_seconds: 86400
+  mean_rate_veh_per_second: 2.860320744956027
+  real_flow_entries: 11058
+  real_flow_span_seconds: 3866
+  day_factor_sigma: 0.15
+  origin_weight_sigma: 0.5
+  profile: [0.12, 0.08, 0.06, 0.06, 0.10, 0.25, 0.55, 0.90, 1.00, 0.80, 0.65, 0.60,
+            0.62, 0.60, 0.62, 0.75, 0.95, 1.00, 0.90, 0.70, 0.50, 0.35, 0.25, 0.16]
+
+engine:
+  cycle: [0, 1, 2, 3, 4, 5, 6, 7, 8]          # phase 0 for 5 s, then phases 1-8 for 30 s each (245 s)
+  cycle_width_seconds: [5, 30, 30, 30, 30, 30, 30, 30, 30]
+
+time:
+  decision_seconds: 30
+  observe_seconds: 10
+  day_seconds: 86400
+  decisions_per_branch: 16                    # 16 x 30 s = 8 min = 48 frames after the branch point
+  history_seconds: 900                        # stored before the branch point (90 frames)
+  horizons_decisions: [1, 2, 4, 6]            # recorded in each sidecar's action_meta.H
+  root_day_index: 1                           # branch points on the second simulated day (0-based)
+  root_candidates: {start_hour: 7, end_hour: 20, step_minutes: 30}
+  control_start_seconds: 86400                # behaviour policies act from the start of the second day
+
+hash:
+  pre_root_offsets_seconds: [-3600, -900]     # state-hash check times before each branch point, plus every decision
+
+roots:
+  per_day: 4
+  kinds: [low, mid, high, imbalance]          # terciles of total queue and the highest imbalance
+
+behaviour:                                    # Record policies; fixed-time control is the day baseline
+  - {id: max_pressure, kind: max_pressure}
+  - {id: perturbed_max_pressure, kind: perturbed_max_pressure, epsilon: 0.2}
+  - {id: constrained_random, kind: constrained_random, p_stay: 0.5}
+
+design:
+  singletons_cap: 8
+  singletons_max_m: 4
+  rule_epsilon: 0.3
+  interaction_family: true
+  spatial_singletons: true
+  ix_far_phase_rule: toward_partner
+  root_rotation:                              # slot = (day order + branch point index) mod 2
+    always: [dur_d2, rank_0, rank_1, rank_2, rank_3, rank_4, rank_5]
+    slots:
+      - {name: temporal, candidates: [dur_d1, dur_d4, dur_d6, ext_m2_d2, ext_m4_d2, ext_m8_d2], interaction: false,
+         repeat: ext_m4_d2}
+      - {name: spatial, candidates: [grid_0, grid_1, grid_2], interaction: true, repeat: rank_0}
+
+locations:                                    # 56 loaded intersections: 48 train / 4 val / 4 test
+  file: ../locations/t196.json
+  pools: {train: [train], val: [train, val], test: [train, test]}
+  record_split: true                          # each sidecar records which acted intersections train days may act on
+  heldout_quota:                              # validation and test days draw part of the design from their own locations
+    roles: {val: [val], test: [test]}
+    rank_members: 3
+
+generation:
+  branch_mode: snapshot                       # branches restored from a simulator snapshot at the branch point
+  pool_stall_seconds: 1800
+
+days:
+  - {seed: 10001, role: train}
+  - {seed: 10002, role: train}
+  - {seed: 10003, role: train}
+  - {seed: 10004, role: train}
+  - {seed: 10005, role: train}
+  - {seed: 10006, role: train}
+  - {seed: 10007, role: train}
+  - {seed: 10008, role: train}
+  - {seed: 10009, role: train}
+  - {seed: 10010, role: train}
+  - {seed: 10011, role: train}
+  - {seed: 10012, role: train}
+  - {seed: 10013, role: train}
+  - {seed: 10014, role: train}
+  - {seed: 10015, role: train}
+  - {seed: 10016, role: train}
+  - {seed: 10017, role: train}
+  - {seed: 10018, role: train}
+  - {seed: 10019, role: train}
+  - {seed: 10020, role: train}
+  - {seed: 10021, role: train}
+  - {seed: 10022, role: train}
+  - {seed: 10023, role: train}
+  - {seed: 10024, role: train}
+  - {seed: 10025, role: train}
+  - {seed: 10026, role: train}
+  - {seed: 10027, role: train}
+  - {seed: 10028, role: train}
+  - {seed: 10029, role: train}
+  - {seed: 10030, role: train}
+  - {seed: 10031, role: train}
+  - {seed: 10032, role: train}
+  - {seed: 10033, role: train}
+  - {seed: 10034, role: train}
+  - {seed: 10035, role: train}
+  - {seed: 10036, role: train}
+  - {seed: 10037, role: train}
+  - {seed: 10038, role: train}
+  - {seed: 10039, role: train}
+  - {seed: 10040, role: train}
+  - {seed: 10041, role: train}
+  - {seed: 10042, role: train}
+  - {seed: 10043, role: train}
+  - {seed: 10044, role: train}
+  - {seed: 10045, role: train}
+  - {seed: 10046, role: train}
+  - {seed: 10047, role: train}
+  - {seed: 10048, role: train}
+  - {seed: 10049, role: train}
+  - {seed: 10050, role: train}
+  - {seed: 10051, role: train}
+  - {seed: 10052, role: train}
+  - {seed: 10053, role: train}
+  - {seed: 10054, role: train}
+  - {seed: 10055, role: train}
+  - {seed: 10056, role: train}
+  - {seed: 10057, role: train}
+  - {seed: 10058, role: train}
+  - {seed: 10059, role: train}
+  - {seed: 10060, role: train}
+  - {seed: 10061, role: train}
+  - {seed: 10062, role: train}
+  - {seed: 10063, role: train}
+  - {seed: 10064, role: train}
+  - {seed: 10065, role: train}
+  - {seed: 10066, role: train}
+  - {seed: 10067, role: train}
+  - {seed: 10068, role: train}
+  - {seed: 10069, role: train}
+  - {seed: 10070, role: train}
+  - {seed: 10071, role: train}
+  - {seed: 10072, role: train}
+  - {seed: 10073, role: train}
+  - {seed: 10074, role: train}
+  - {seed: 10075, role: train}
+  - {seed: 10076, role: train}
+  - {seed: 10077, role: train}
+  - {seed: 10078, role: train}
+  - {seed: 10079, role: train}
+  - {seed: 10080, role: train}
+  - {seed: 10081, role: train}
+  - {seed: 10082, role: train}
+  - {seed: 10083, role: train}
+  - {seed: 10084, role: train}
+  - {seed: 10085, role: train}
+  - {seed: 10086, role: train}
+  - {seed: 10087, role: train}
+  - {seed: 10088, role: train}
+  - {seed: 10089, role: train}
+  - {seed: 10090, role: train}
+  - {seed: 10091, role: train}
+  - {seed: 10092, role: train}
+  - {seed: 10093, role: train}
+  - {seed: 10094, role: train}
+  - {seed: 10095, role: train}
+  - {seed: 10096, role: train}
+  - {seed: 10097, role: train}
+  - {seed: 10098, role: train}
+  - {seed: 10099, role: train}
+  - {seed: 10100, role: train}
+  - {seed: 10101, role: train}
+  - {seed: 10102, role: train}
+  - {seed: 10103, role: train}
+  - {seed: 10104, role: train}
+  - {seed: 10105, role: train}
+  - {seed: 10106, role: train}
+  - {seed: 10107, role: train}
+  - {seed: 10108, role: train}
+  - {seed: 10109, role: train}
+  - {seed: 10110, role: train}
+  - {seed: 10111, role: train}
+  - {seed: 10112, role: train}
+  - {seed: 10113, role: train}
+  - {seed: 10114, role: train}
+  - {seed: 10115, role: train}
+  - {seed: 10116, role: train}
+  - {seed: 10117, role: train}
+  - {seed: 10118, role: train}
+  - {seed: 10119, role: train}
+  - {seed: 10120, role: train}
+  - {seed: 10121, role: train}
+  - {seed: 10122, role: train}
+  - {seed: 10123, role: train}
+  - {seed: 10124, role: train}
+  - {seed: 10125, role: train}
+  - {seed: 10126, role: val}
+  - {seed: 10127, role: val}
+  - {seed: 10128, role: val}
+  - {seed: 10129, role: val}
+  - {seed: 10130, role: val}
+  - {seed: 10131, role: val}
+  - {seed: 10132, role: val}
+  - {seed: 10133, role: val}
+  - {seed: 10134, role: val}
+  - {seed: 10135, role: val}
+  - {seed: 10136, role: val}
+  - {seed: 10137, role: val}
+  - {seed: 10138, role: val}
+  - {seed: 10139, role: val}
+  - {seed: 10140, role: val}
+  - {seed: 10141, role: val}
+  - {seed: 10142, role: val}
+  - {seed: 10143, role: val}
+  - {seed: 10144, role: val}
+  - {seed: 10145, role: val}
+  - {seed: 10146, role: val}
+  - {seed: 10147, role: val}
+  - {seed: 10148, role: val}
+  - {seed: 10149, role: val}
+  - {seed: 10150, role: val}
+  - {seed: 10151, role: test}
+  - {seed: 10152, role: test}
+  - {seed: 10153, role: test}
+  - {seed: 10154, role: test}
+  - {seed: 10155, role: test}
+  - {seed: 10156, role: test}
+  - {seed: 10157, role: test}
+  - {seed: 10158, role: test}
+  - {seed: 10159, role: test}
+  - {seed: 10160, role: test}
+  - {seed: 10161, role: test}
+  - {seed: 10162, role: test}
+  - {seed: 10163, role: test}
+  - {seed: 10164, role: test}
+  - {seed: 10165, role: test}
+  - {seed: 10166, role: test}
+  - {seed: 10167, role: test}
+  - {seed: 10168, role: test}
+  - {seed: 10169, role: test}
+  - {seed: 10170, role: test}
+  - {seed: 10171, role: test}
+  - {seed: 10172, role: test}
+  - {seed: 10173, role: test}
+  - {seed: 10174, role: test}
+  - {seed: 10175, role: test}
+  - {seed: 10176, role: test}
+  - {seed: 10177, role: test}
+  - {seed: 10178, role: test}
+  - {seed: 10179, role: test}
+  - {seed: 10180, role: test}
+  - {seed: 10181, role: test}
+  - {seed: 10182, role: test}
+  - {seed: 10183, role: test}
+  - {seed: 10184, role: test}
+  - {seed: 10185, role: test}
+  - {seed: 10186, role: test}
+  - {seed: 10187, role: test}
+  - {seed: 10188, role: test}
+  - {seed: 10189, role: test}
+  - {seed: 10190, role: test}
+  - {seed: 10191, role: test}
+  - {seed: 10192, role: test}
+  - {seed: 10193, role: test}
+  - {seed: 10194, role: test}
+  - {seed: 10195, role: test}
+  - {seed: 10196, role: test}
+  - {seed: 10197, role: test}
+  - {seed: 10198, role: test}
+  - {seed: 10199, role: test}
+  - {seed: 10200, role: test}

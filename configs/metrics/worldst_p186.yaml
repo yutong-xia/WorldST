@@ -1,0 +1,16 @@
+# Evaluation settings of WorldST-P186; every threshold was fixed from training days only.
+subset: WorldST-P186
+domain: power
+decision_frames: 4                    # 5-minute frames per 20-minute decision
+n_steps: 16
+effect_tau: 8.010845184326172      # % of the thermal limit; ENMAE is defined at step k when sum |dX| at the step's last frame reaches it
+primary_effect_step: 2
+rollout_kinds: [candidate, singleton]
+rollout_groups: [duration, extent, rank, grid, sched, singleton]
+cost: power_ens_overload           # energy not served + overload energy, MWh
+cost_decisions: 16
+degenerate_floor: 0.08333333333333333
+ranking_tasks: [[location, rank, rank_set_id], [scheduling, sched, sched_set_id]]
+set_size: 6
+overload_weight: 1.0            # MWh per MVAh
+frame_hours: 0.08333333333333333

@@ -1,0 +1,17 @@
+# Evaluation settings of WorldST-T196; every threshold was fixed from training days only.
+subset: WorldST-T196
+domain: traffic
+decision_frames: 3                    # 10 s frames per 30 s decision; step k = frames 3k-2 .. 3k after the branch point
+n_steps: 16
+channels: 24                          # 12 incoming-lane vehicle counts, then 12 waiting counts
+affected_hops: 1                      # affected region: acted intersections and their graph neighbours
+min_effect_per_node_frame: 0.5       # ENMAE is defined at step k when the affected sum |dX| reaches this x nodes x frames
+primary_effect_step: 8
+rollout_kinds: [candidate, singleton]
+rollout_groups: [duration, extent, rank, grid, singleton]
+cost: waiting_vehicle_seconds         # 10 s x waiting vehicles on every incoming lane, decisions 1-16
+cost_decisions: 16
+frame_seconds: 10
+regret_min_denominator: 10.0          # nRegret is undefined when mean minus best cost is below this (vehicle-seconds)
+ranking_tasks: [[location, rank, rank_set_id]]
+set_size: 6

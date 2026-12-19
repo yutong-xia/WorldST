@@ -1,0 +1,33 @@
+{
+ "colight": {
+  "repository": "https://github.com/wingsweihua/colight",
+  "revision": "04440b722e7f36d7043a3f2ad8e40c3df301fad3",
+  "files": {
+   "data/Hangzhou/4_4/roadnet_4_4.json": "11e2fe89f632e43e81f56ea87a308d544b66f9c5af8a410e16149668d6d376c1",
+   "data/Hangzhou/4_4/anon_4_4_hangzhou_real.json": "595a6140e6649efe5be1b274eb8b03e8c4029e517c9ac2ad53c9ea556a414213",
+   "data/NewYork/28_7/roadnet_28_7.json": "7d6e6049e1b3ec985c416a579431df91b534dbf87de250ccc58a708a3af94389",
+   "data/NewYork/28_7/anon_28_7_newyork_real_double.json": "9875c119dc68055690e931ef4e3923ac78a6136324bd813b283043f0491e24d5"
+  }
+ },
+ "grid2op": {
+  "l2rpn_neurips_2020_track1_small": {
+   "config.py": "498f5fc1586e84b8c20252d702497375c5eafa069bca49912c7da837d0521081",
+   "grid.json": "9f362a1fde09b58846c313aa4e44a644fa1154fea11a12cf27612bfd57adef23",
+   "prods_charac.csv": "c26f1191f1539548ff84fedc6773d974fd42f73cea2dc336042a91b2ab9b1c7d",
+   "grid_layout.json": "3e5c07030e795b5e7bee666c5d417f2f8dd9711bfff7f2d645f549d4cabfc0a7",
+   "difficulty_levels.json": "80a509cd7be3ec625185eea073e309b9dcdfd1e187de55e26ede134f49b363a3"
+  },
+  "l2rpn_wcci_2022": {
+   "config.py": "04f36167aebda2ff7e0edacc109cfb9295bc643930dbea120934101b0e3cc625",
+   "grid.json": "2f405e672f6d4a3e36f0490a6b3dfe39142b9b7be2333bd45e0c7a5fb8e37128",
+   "prods_charac.csv": "7507525145506d64baead4d44600acfc7d139604475ce470b8bdca26a7cffd5f",
+   "grid_layout.json": "9bc9b4f6dba5e5d7a2c8fb395afc02d0a30759c3b71fa17b1aff7ea8daa58dff",
+   "difficulty_levels.json": "80a509cd7be3ec625185eea073e309b9dcdfd1e187de55e26ede134f49b363a3",
+   "params.json": "21e09b13fa3e2e6aa7dfd0d2b3aaeac8a196053a89409879dae085ee7632492c"
+  }
+ },
+ "wntr": {
+  "Net2.inp": "7c140a40f9d43ec54c155783085f9f6403df6ea7e93df1f9ad4bbf35b6c28fb0",
+  "Net3.inp": "ea3e825c4fef0b5cba47fb06301bc85253f18b6364dc96c44d9fb492c40faa52"
+ }
+}
